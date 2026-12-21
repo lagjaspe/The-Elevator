@@ -1,0 +1,10 @@
+{
+  "appId": "com.horror.elevator",
+  "appName": "The Elevator",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#000000"
+  }
+}

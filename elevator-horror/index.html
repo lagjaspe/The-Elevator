@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>THE ELEVATOR</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="game-host"></div>
+
+  <div id="hud" class="hidden">
+    <div id="touch-layer"></div>
+    <div id="joy-base"></div><div id="joy-knob"></div>
+    <div id="hud-top">
+      <div id="hud-loc"><b id="hud-floor">FLOOR</b><span id="hud-prog"></span></div>
+      <div id="hud-sanity"></div>
+      <button id="btn-pause" aria-label="Pause">&#10074;&#10074;</button>
+    </div>
+    <div id="crosshair"></div>
+    <div id="toasts"></div>
+    <div id="subtitle"></div>
+    <div id="btn-col">
+      <button id="btn-use" class="hidden">INSPECT</button>
+      <button id="btn-light" aria-label="Flashlight">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 2h8l-1 6h-6zM9 9h6v3l-1 1v9h-4v-9l-1-1z"/></svg>
+      </button>
+      <button id="btn-report" aria-label="Report anomaly">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3zm3 5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+        <small>REPORT</small>
+      </button>
+    </div>
+    <button id="btn-depart" class="hidden">&#9660; DEPART</button>
+  </div>
+
+  <div id="fx-vignette"></div>
+  <div id="fx-grain"></div>
+  <div id="fx-flash"></div>
+  <div id="fx-fade"></div>
+  <canvas id="fx-scare" width="512" height="512"></canvas>
+  <div id="screens"></div>
+  <div id="rotate-hint">Rotate your phone to landscape for the best experience</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

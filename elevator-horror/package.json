@@ -1,0 +1,27 @@
+{
+  "name": "the-elevator-horror",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE ELEVATOR - a first-person anomaly-hunting horror game (web + Android APK via Capacitor)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "android:add": "cap add android && node scripts/patch-android.mjs",
+    "android:sync": "npm run build && cap sync android && node scripts/patch-android.mjs",
+    "android:open": "cap open android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "vite": "^8.0.0"
+  }
+}
