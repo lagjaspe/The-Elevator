@@ -1,0 +1,52 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: elevator-horror
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: elevator-horror/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Create Android project
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          node scripts/patch-android.mjs
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: elevator-horror/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/TheElevator-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TheElevator-apk
+          path: elevator-horror/out/*.apk
+          if-no-files-found: error
